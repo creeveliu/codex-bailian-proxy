@@ -231,6 +231,25 @@ def cmd_uninstall(args):
         shutil.rmtree(INSTALL_DIR)
         print(f"  ✓ Removed {INSTALL_DIR}")
 
+    # 5. Handle sessions based on --keep-sessions flag
+    if args.keep_sessions:
+        print("  ✓ Preserved Codex sessions and history")
+    else:
+        sessions_dir = CODEX_CONFIG_DIR / "sessions"
+        if sessions_dir.exists():
+            shutil.rmtree(sessions_dir)
+            print("  ✓ Removed Codex sessions")
+        
+        history_file = CODEX_CONFIG_DIR / "history.jsonl"
+        if history_file.exists():
+            history_file.unlink()
+            print("  ✓ Removed history")
+        
+        session_index = CODEX_CONFIG_DIR / "session_index.jsonl"
+        if session_index.exists():
+            session_index.unlink()
+            print("  ✓ Removed session index")
+
     print("\n✅ Uninstalled. Restart Codex to use original config.")
 
 
@@ -263,6 +282,7 @@ def main():
     p_run.add_argument("--model", default=None)
 
     p_uninstall = sub.add_parser("uninstall", help="Stop proxy, restore config, remove everything")
+    p_uninstall.add_argument("--keep-sessions", action="store_true", help="Preserve Codex sessions and history")
 
     args = parser.parse_args()
 
