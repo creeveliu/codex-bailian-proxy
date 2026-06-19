@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-bailian-proxy"
+version = "0.1.0"
+description = "Local proxy that bridges Codex Responses API to Alibaba Bailian Chat Completions"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+codex-bailian = "codex_bailian_proxy.cli:main"
