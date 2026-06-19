@@ -2,10 +2,18 @@
 
 将阿里云百炼 (Bailian) Coding 套餐的 Chat Completions API 桥接为 Codex 所需的 Responses API，一键本地代理。
 
-## 安装
+## 一键安装
 
 ```bash
-pip install -e .
+curl -fsSL https://raw.githubusercontent.com/creeveliu/codex-bailian-proxy/main/install.sh | bash
+```
+
+或手动下载运行：
+
+```bash
+git clone https://github.com/creeveliu/codex-bailian-proxy.git ~/.codex-bailian-proxy
+cd ~/.codex-bailian-proxy
+pip3 install -e .
 ```
 
 ## 快速开始
@@ -33,6 +41,7 @@ codex-bailian stop
 | `codex-bailian setup` | 仅更新 Codex 配置（不启动代理） |
 | `codex-bailian run` | 前台运行（调试用） |
 | `codex-bailian logs` | 查看日志 |
+| `codex-bailian uninstall` | 一键卸载（停止代理 + 恢复配置 + 删除文件） |
 
 ## 参数
 
@@ -57,3 +66,16 @@ Codex CLI → Responses API → codex-bailian-proxy → Chat Completions → 百
 - `start` 时自动备份 `~/.codex/config.toml` 到 `~/.codex-bailian-proxy.config.bak`
 - `stop` 时自动从备份恢复原始配置
 - 备份文件只保存一次，避免覆盖原始配置
+
+## 一键卸载
+
+```bash
+codex-bailian uninstall
+```
+
+这会：
+1. 停止代理进程
+2. 恢复 Codex 原始配置
+3. 删除日志文件
+4. 卸载 pip 包
+5. 删除安装目录 `~/.codex-bailian-proxy`
